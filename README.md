@@ -180,6 +180,7 @@ sha256 against this site's list. Questions: [tom@4pi.io](mailto:tom@4pi.io?subje
 
 ## Licence
 
-The guide and schema are under [CC BY 4.0](LICENSE). The example and the scripts are
-under the [MIT licence](LICENSE-MIT), so you can copy them into your own power-up.
-4Pi itself is not open source.
+Every power-up in this repo, the example and the scripts are under the
+[Apache License 2.0](LICENSE-APACHE). By opening a pull request you license what you
+submit under it (section 5 of the licence), so no power-up carries a licence of its own.
+The guide and schema are under [CC BY 4.0](LICENSE). 4Pi itself is not open source.
