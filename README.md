@@ -6,6 +6,15 @@ power-up area. Before it installs, they see a review card that says what it does
 apps it works on and what it may keep. They switch it on per pane, and off again at any
 time.
 
+## Power-ups you can add now
+
+| Power-up | What it does |
+|---|---|
+| [**X-ray**](powerups/xray) | See into any page and capture it in reading order: one item, a whole post, the whole page or a video frame. Captures wait for Keep, then go to P1 and the Media Library. |
+
+In 4Pi, open a slot's power-ups and choose **Browse** to add one. Each is checked on the
+same review card as a file you add yourself, and runs only where you switch it on.
+
 ## What a power-up can and can't do
 
 - Its **panel** (the controls in the pane's power-up area) is checked markup and CSS.
@@ -88,6 +97,7 @@ Plain markup from a fixed list, shown in its own shadow root:
 | `data-list="captures"` and `<template data-row="captures">` | Lists captures waiting to be kept, one row each |
 | `data-field="title"` | Inside a row: `title`, `text`, `meta`, `files` or `note` |
 | `data-tooltip="text"` | A tooltip |
+| `data-platform="keep"` | A 4Pi button: `keep` or `discard` (in a row, for that capture) and `keep-all` or `discard-all` |
 
 `count` is always set to the number of captures waiting.
 
@@ -156,9 +166,17 @@ python3 scripts/check_powerup.py examples/hello-capture hello-capture.zip
 
 To start your own, use the [power-up template](https://github.com/4pi-io/powerup-template).
 
-## Share yours
+## Publish yours
 
-Send yours to [tom@4pi.io](mailto:tom@4pi.io?subject=4Pi%20power-up) and say what it does.
+1. Fork this repo and add a folder `powerups/<your-id>/` with your power-up's files. The
+   folder name must be the card's `id`.
+2. Check it: `python3 scripts/check_powerup.py powerups/<your-id>`.
+3. Open a pull request. The build checks it, and we read the code before it's merged.
+4. Once merged, it's listed in 4Pi's Browse. To update it, raise `version` in a new pull
+   request.
+
+4Pi installs only the zip built here, never a link you supply, and checks its size and
+sha256 against this site's list. Questions: [tom@4pi.io](mailto:tom@4pi.io?subject=4Pi%20power-up).
 
 ## Licence
 

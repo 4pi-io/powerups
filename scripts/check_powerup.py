@@ -33,7 +33,7 @@ TAGS = set("div span p b i em strong small ul ol li h1 h2 h3 h4 button label inp
            "option hr br section header footer table thead tbody tr td th svg use template".split())
 ATTRS = set("class title role type value min max step placeholder checked disabled selected alt "
             "tabindex href data-control data-bind data-list data-row data-field data-value "
-            "data-tooltip".split())
+            "data-tooltip data-platform".split())
 INPUT_TYPES = set("text search number range checkbox radio button".split())
 SVG_TAGS = set("svg g path rect circle ellipse line polyline polygon title defs linearGradient "
                "radialGradient stop".split())
@@ -44,6 +44,7 @@ SVG_ATTRS = set("xmlns viewBox width height fill fill-opacity fill-rule clip-rul
 CSS_BANNED = ["url(", "attr(", "image-set(", "src(", "@import", "@font-face", "@namespace",
               "expression", "javascript:", "behavior", "-moz-binding", "\\", "<", ":host",
               "::part", "::slotted"]
+PLATFORM = {"keep", "keep-all", "discard", "discard-all"}
 ID = re.compile(r"^[a-z0-9-]{1,40}$")
 
 
@@ -147,6 +148,8 @@ def check_markup(what, src):
                 fail(f"{what}: attribute {n} is not allowed")
             if n == "href" and not (tag == "use" and re.match(r"^#icon-[a-z0-9-]+$", v)):
                 fail(f"{what}: href may only name an icon (#icon-...) on <use>")
+            if n == "data-platform" and v not in PLATFORM:
+                fail(f"{what}: data-platform must be one of {', '.join(sorted(PLATFORM))}")
             if n == "type" and v not in INPUT_TYPES:
                 fail(f"{what}: type {v} is not allowed")
         if tag == "template" and not closing and not any(n == "data-row" for n, _ in attrs):

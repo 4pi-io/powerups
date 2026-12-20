@@ -1,0 +1,33 @@
+<div class="xr">
+  <div class="xr-controls">
+  <div class="xr-modes" role="group" aria-label="Pick">
+    <button class="btn-secondary btn-sm" data-control="mode" data-value="off" data-tooltip="Use the page as normal">Off</button>
+    <button class="btn-secondary btn-sm" data-control="mode" data-value="item" data-tooltip="Click one thing to capture it">Item</button>
+    <button class="btn-secondary btn-sm" data-control="mode" data-value="post" data-tooltip="Click a post to capture all of it">Post</button>
+  </div>
+  <div class="xr-modes">
+    <button class="btn-secondary btn-sm" data-control="capture-all" data-tooltip="Everything on the page, in reading order">Whole page</button>
+    <button class="btn-secondary btn-sm" data-control="video" data-tooltip="The largest video in view: a frame and its address">Video</button>
+  </div>
+  <p class="settings-desc xr-status" data-bind="status"></p>
+  <div class="xr-foot">
+    <span class="settings-label"><span data-bind="count">0</span> waiting</span>
+    <button class="btn-secondary btn-sm" data-platform="keep-all">Keep all</button>
+    <button class="btn-secondary btn-sm" data-platform="discard-all">Discard</button>
+  </div>
+  </div>
+  <ul class="xr-list" data-list="captures"></ul>
+  <template data-row="captures">
+    <li class="xr-row">
+      <div class="settings-label xr-title" data-field="title"></div>
+      <div class="settings-desc" data-field="meta"></div>
+      <div class="settings-desc xr-text" data-field="text"></div>
+      <div class="settings-desc" data-field="note"></div>
+      <div class="xr-foot">
+        <span class="settings-desc"><span data-field="files"></span> files</span>
+        <button class="btn-secondary btn-sm" data-platform="keep">Keep</button>
+        <button class="btn-secondary btn-sm" data-platform="discard">Discard</button>
+      </div>
+    </li>
+  </template>
+</div>
